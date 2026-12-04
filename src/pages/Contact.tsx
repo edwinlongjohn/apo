@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { useSearchParams } from "react-router";
-import { AlertTriangle, CheckCircle2, Clock, Mail, MapPin, MessageCircle, Phone, Send } from "lucide-react";
+import { AlertTriangle, CheckCircle2, Clock, Mail, MapPin, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PageHero } from "@/components/site/PageHero";
 import { Section, SectionHeading } from "@/components/site/Section";
@@ -51,7 +51,7 @@ export default function Contact() {
     <>
       <Seo
         title="Contact us"
-        description="Contact Akpobire Preh & Ocholi Attorneys. Find our address, phone and email, or send an enquiry."
+        description="Contact Akpobire Preh & Ocholi Attorneys. Find our offices and email, or send an enquiry."
         canonical="https://apo-law.com/contact"
       >
         <script type="application/ld+json">{faqJsonLd}</script>
@@ -127,8 +127,6 @@ export default function Contact() {
                 <h3 className="text-primary-foreground">Reach us directly</h3>
                 <ul className="mt-5 space-y-4 text-sm">
                   {[
-                    { I: Phone, l: contact.phone, h: contact.phoneHref },
-                    { I: MessageCircle, l: "WhatsApp", h: contact.whatsapp },
                     { I: Mail, l: contact.email, h: `mailto:${contact.email}` },
                   ].map(({ I, l, h }) => (
                     <li key={l}>

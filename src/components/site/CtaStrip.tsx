@@ -1,7 +1,6 @@
 import { Link } from "react-router";
-import { ArrowRight, Phone } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { contact } from "@/data/site";
 import { Reveal } from "./Reveal";
 
 /** Contact call-to-action strip used at the end of most pages. */
@@ -20,11 +19,6 @@ export function CtaStrip({ title = "Tell us what you need.", text = "We will rep
             <Link to="/contact">
               Speak to a lawyer <ArrowRight />
             </Link>
-          </Button>
-          <Button asChild variant="ghostLight" size="lg">
-            <a href={contact.phoneHref}>
-              <Phone /> {contact.phone}
-            </a>
           </Button>
         </Reveal>
       </div>

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router";
-import { ArrowRight, Mail, MapPin, Phone, Search } from "lucide-react";
+import { ArrowRight, Mail, MapPin, Search } from "lucide-react";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 import { PageHero } from "@/components/site/PageHero";
@@ -102,7 +102,7 @@ export default function OurPeople() {
         <SheetContent className="w-full overflow-y-auto border-l-brass/40 bg-background p-0 sm:max-w-lg">
           {person && (
             <>
-              <Avatar name={person.name} className="aspect-[16/10] text-7xl" />
+              <Avatar name={person.name} photo={person.photo} className="aspect-[16/10] text-7xl" />
               <div className="p-8">
                 <SheetHeader className="p-0 text-left">
                   <p className="eyebrow">{person.role}</p>
@@ -111,7 +111,6 @@ export default function OurPeople() {
                 </SheetHeader>
                 <div className="mt-6 flex flex-wrap gap-3">
                   <Button asChild variant="navy"><a href={`mailto:${contact.email}`}><Mail /> Contact</a></Button>
-                  <Button asChild variant="outlineNavy"><a href={contact.phoneHref}><Phone /> Call</a></Button>
                 </div>
                 <h3 className="mt-8 text-lg text-primary">Practice areas</h3>
                 <div className="mt-3 flex flex-wrap gap-2">

@@ -1,5 +1,11 @@
 import practiceAreasJson from "./practice-areas.json";
 import sectorsJson from "./sectors.json";
+import lawBackgroundImg from "@/assets/law-background.jpeg";
+import gavelImg from "@/assets/gavel.jpeg";
+import securityImg from "@/assets/security.jpeg";
+import akpobireImg from "@/assets/male-lawyer.jpeg";
+import prehImg from "@/assets/lady-lawyer.jpeg";
+import ocholiImg from "@/assets/male-lawyer-2.jpeg";
 
 export type PracticeArea = {
   title: string;
@@ -22,25 +28,22 @@ export const sectors = sectorsJson as Sector[];
 
 export const FIRM = "Akpobire Preh & Ocholi Attorneys";
 
-/* Placeholder contact details — replace with the firm's Office records. */
 export const contact = {
-  phone: "+234 800 000 0000",
-  phoneHref: "tel:+2348000000000",
-  whatsapp: "https://wa.me/2348000000000",
   email: "contact@apoattorney.com",
   website: "www.apoattorney.com",
+  facebook: "https://www.facebook.com/profile.php?id=61596966240260",
 };
 
 export const offices = [
   {
     city: "Lagos",
-    address: "Address to be confirmed, Victoria Island, Lagos",
+    address: "Victoria Island, Lagos",
     hours: "Monday to Friday, 8:30am to 5:30pm",
     map: "https://maps.google.com/?q=Victoria+Island+Lagos",
   },
   {
     city: "Abuja",
-    address: "Address to be confirmed, Maitama, Abuja",
+    address: "Maitama, Abuja",
     hours: "Monday to Friday, 8:30am to 5:30pm",
     map: "https://maps.google.com/?q=Maitama+Abuja",
   },
@@ -93,11 +96,13 @@ export type Person = {
   bio: string;
   admission: string;
   languages: string;
+  photo?: string;
 };
 export const people: Person[] = [
   {
     slug: "partner-akpobire",
     name: "Akpobire (Partner)",
+    photo: akpobireImg,
     role: "Partner",
     location: "Lagos",
     practices: ["corporate-commercial", "mergers-acquisitions", "banking-finance"],
@@ -108,6 +113,7 @@ export const people: Person[] = [
   {
     slug: "partner-preh",
     name: "Preh (Partner)",
+    photo: prehImg,
     role: "Partner",
     location: "Abuja",
     practices: ["dispute-resolution", "employment-labour", "regulatory-compliance"],
@@ -118,6 +124,7 @@ export const people: Person[] = [
   {
     slug: "partner-ocholi",
     name: "Ocholi (Partner)",
+    photo: ocholiImg,
     role: "Partner",
     location: "Lagos",
     practices: ["real-estate-property", "private-wealth-family", "tax"],
@@ -154,6 +161,7 @@ export type Insight = {
   category: "Legal explainers" | "Regulatory updates" | "Firm news";
   practice: string;
   readingTime: string;
+  image: string;
   excerpt: string;
   body: { heading: string; text: string }[];
 };
@@ -167,6 +175,7 @@ export const insights: Insight[] = [
     category: "Legal explainers",
     practice: "corporate-commercial",
     readingTime: "4 min read",
+    image: lawBackgroundImg,
     excerpt: "A plain guide to choosing a company type, reserving a name and filing with the Corporate Affairs Commission.",
     body: [
       { heading: "Choose the right type of company", text: "Most businesses register as a private company limited by shares. Others may suit a business name, a partnership or a company limited by guarantee. The right choice depends on who owns the business and what it will do." },
@@ -182,6 +191,7 @@ export const insights: Insight[] = [
     category: "Legal explainers",
     practice: "dispute-resolution",
     readingTime: "3 min read",
+    image: gavelImg,
     excerpt: "A demand letter is often the first step before a claim. Here is how to read it and what to do next.",
     body: [
       { heading: "Read it carefully", text: "Note who sent it, what they say you owe or must do, and the deadline they give." },
@@ -197,6 +207,7 @@ export const insights: Insight[] = [
     category: "Regulatory updates",
     practice: "data-protection-cyber-security",
     readingTime: "5 min read",
+    image: securityImg,
     excerpt: "An overview of the main duties the Act places on organisations that collect and use personal data.",
     body: [
       { heading: "Know what you collect", text: "Businesses should map the personal data they hold, why they hold it, and where it goes." },
@@ -208,16 +219,16 @@ export const insights: Insight[] = [
 ];
 
 export const faqs = [
-  { q: "How do I start?", a: `Send an enquiry using the form, call us on ${contact.phone} or write to us on WhatsApp. We will reply within one working day, ask a few questions, and tell you which lawyer can help.` },
+  { q: "How do I start?", a: `Send an enquiry using the form or email us at ${contact.email}. We will reply within one working day, ask a few questions, and tell you which lawyer can help.` },
   { q: "Is my enquiry treated as confidential?", a: "We use what you send only to respond to your enquiry. Sending an enquiry does not create a lawyer and client relationship. Please do not send confidential or time-sensitive information until we have confirmed that we can act for you." },
   { q: "How much will it cost?", a: "Fees depend on the work. Before we begin, we agree the scope of the work and how fees will be charged, and we confirm this in writing." },
   { q: "Is there a charge for a first conversation?", a: "We will tell you whether there is a charge before the conversation takes place." },
-  { q: "I live abroad. Can you help?", a: "Yes. We act for clients who live or work abroad and for businesses that operate across borders. We work by phone, WhatsApp, email and video call, and our partners can speak to you in your own time zone." },
+  { q: "I live abroad. Can you help?", a: "Yes. We act for clients who live or work abroad and for businesses that operate across borders. We work by email and video call, and our partners can speak to you in your own time zone." },
   { q: "What should I bring to a first conversation?", a: "It depends on your matter. Each practice area has a short list headed \"Helpful to bring\". If you are unsure, send what you have and we will tell you what else we need." },
   { q: "Who will handle my matter?", a: "Every matter has a named lead lawyer. You will have their contact details and they will keep you informed." },
   { q: "How long will my matter take?", a: "That depends on the matter. Once we understand it, we will give you an estimate of the steps and the time they usually take, and we will tell you if that changes." },
-  { q: "Can I meet a lawyer in person?", a: "Yes. Please make an appointment through the form or by phone, and tell us which office suits you." },
-  { q: "I have received court papers, or a deadline is close. What should I do?", a: `Call us on ${contact.phone} as soon as you can. Court deadlines are short. Please do not wait for a reply to the form.` },
+  { q: "Can I meet a lawyer in person?", a: "Yes. Please make an appointment through the form or by email, and tell us which office suits you." },
+  { q: "I have received court papers, or a deadline is close. What should I do?", a: `Email us at ${contact.email} as soon as you can, and say in the subject line that your matter is urgent. Court deadlines are short.` },
   { q: "How do you look after my personal data?", a: "See our Privacy notice." },
 ];
 

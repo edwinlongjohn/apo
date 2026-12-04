@@ -2,9 +2,15 @@ import type { ReactNode } from "react";
 import { Scale } from "lucide-react";
 
 /** Navy hero used at the top of inner pages. */
-export function PageHero({ eyebrow, title, intro, children }: { eyebrow?: string; title: string; intro?: string | undefined; children?: ReactNode }) {
+export function PageHero({ eyebrow, title, intro, image, children }: { eyebrow?: string; title: string; intro?: string | undefined; image?: string; children?: ReactNode }) {
   return (
     <section className="relative overflow-hidden bg-navy-gradient pb-20 pt-36 text-primary-foreground md:pb-28 md:pt-44">
+      {image && (
+        <>
+          <img src={image} alt="" className="animate-ken-burns absolute inset-0 h-full w-full object-cover opacity-45" />
+          <div className="absolute inset-0 bg-gradient-to-r from-navy-deep via-navy-deep/80 to-navy-deep/30" />
+        </>
+      )}
       <div className="pattern-lines absolute inset-0 opacity-60" />
       <Scale
         aria-hidden

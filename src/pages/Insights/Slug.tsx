@@ -37,7 +37,7 @@ export default function InsightsSlug() {
         canonical={`https://apo-law.com/insights/${post.slug}`}
       />
 
-      <PageHero eyebrow={post.category} title={post.title}>
+      <PageHero eyebrow={post.category} title={post.title} image={post.image}>
         <p className="text-sm text-primary-foreground/70">{post.date} · By the lawyers at APO · {post.readingTime}</p>
       </PageHero>
       <article className="container-law grid gap-14 py-16 md:py-24 lg:grid-cols-[1fr_18rem]">

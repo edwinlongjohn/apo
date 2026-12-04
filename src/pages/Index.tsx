@@ -6,9 +6,10 @@ import { Reveal } from "@/components/site/Reveal";
 import { AreaTile, InsightCard, OfficeCard } from "@/components/site/Cards";
 import { CtaStrip } from "@/components/site/CtaStrip";
 import { Seo } from "@/components/site/Seo";
-import { contact, featuredPracticeSlugs, getPractice, howWeWork, insights, offices, practiceAreas, sectors } from "@/data/site";
+import { featuredPracticeSlugs, getPractice, howWeWork, insights, offices, practiceAreas, sectors } from "@/data/site";
 import heroImg from "@/assets/hero-columns.jpg";
 import libraryImg from "@/assets/law-library.jpg";
+import careerImg from "@/assets/carreer.jpeg";
 
 const audiences = [
   { icon: Home, title: "Individuals and families", text: "Advice on the matters that affect your home, your family and your affairs. Plain language and a named lawyer.", link: "Individual matters", to: "/contact", search: "?topic=individual" },
@@ -58,17 +59,6 @@ export default function Index() {
           <span className="animate-line-grow block h-12 w-px bg-brass" style={{ ["--delay" as string]: "900ms" }} />
         </div>
       </section>
-
-      {/* Marquee of practice areas */}
-      <div className="overflow-hidden border-y border-brass/20 bg-primary py-5 text-primary-foreground/70">
-        <div className="animate-marquee flex w-max gap-12 whitespace-nowrap font-display text-lg italic">
-          {[...practiceAreas, ...practiceAreas].map((p, i) => (
-            <span key={i} className="flex items-center gap-12">
-              {p.title} <span className="h-1.5 w-1.5 rotate-45 bg-brass" />
-            </span>
-          ))}
-        </div>
-      </div>
 
       {/* Who we act for */}
       <Section>
@@ -174,13 +164,13 @@ export default function Index() {
             <div className="grid gap-5 sm:grid-cols-2">
               {offices.map((o, i) => (
                 <Reveal key={o.city} delay={i * 120}>
-                  <OfficeCard {...o} phone={contact.phone} phoneHref={contact.phoneHref} />
+                  <OfficeCard {...o} />
                 </Reveal>
               ))}
             </div>
           </div>
           <Reveal from="right" className="relative self-stretch overflow-hidden bg-primary p-10 text-primary-foreground">
-            <div className="pattern-lines absolute inset-0 opacity-50" />
+            <img src={careerImg} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
             <div className="relative flex h-full flex-col">
               <p className="eyebrow">Join us</p>
               <h2 className="mt-4 text-primary-foreground">Careers</h2>

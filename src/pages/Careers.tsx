@@ -2,6 +2,7 @@ import { useState, type FormEvent } from "react";
 import { BookOpen, CheckCircle2, Globe2, GraduationCap, Scale, Upload, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PageHero } from "@/components/site/PageHero";
+import careerImg from "@/assets/carreer.jpeg";
 import { Section, SectionHeading } from "@/components/site/Section";
 import { Reveal } from "@/components/site/Reveal";
 import { Seo } from "@/components/site/Seo";
@@ -37,7 +38,7 @@ export default function Careers() {
         canonical="https://apo-law.com/careers"
       />
 
-      <PageHero eyebrow="Careers" title="Careers" intro="We are building a firm where lawyers can do careful work and grow. If you share our approach, we would like to hear from you." />
+      <PageHero eyebrow="Careers" title="Careers" image={careerImg} intro="We are building a firm where lawyers can do careful work and grow. If you share our approach, we would like to hear from you." />
       <Section>
         <div className="grid gap-14 lg:grid-cols-2">
           <div>

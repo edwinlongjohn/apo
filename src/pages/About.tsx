@@ -1,12 +1,12 @@
 import { Link } from "react-router";
-import { ArrowRight, Eye, Gem, HeartHandshake, ShieldCheck, Globe2, Clock3, MessageCircle } from "lucide-react";
+import { ArrowRight, Eye, Gem, HeartHandshake, ShieldCheck, Globe2, Clock3 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PageHero } from "@/components/site/PageHero";
 import { Section, SectionHeading } from "@/components/site/Section";
 import { Reveal } from "@/components/site/Reveal";
 import { CtaStrip } from "@/components/site/CtaStrip";
 import { Seo } from "@/components/site/Seo";
-import { contact, getPractice, offices, values } from "@/data/site";
+import { getPractice, offices, values } from "@/data/site";
 import libraryImg from "@/assets/law-library.jpg";
 
 const valueIcons = [Eye, ShieldCheck, HeartHandshake, Gem];
@@ -108,10 +108,6 @@ export default function About() {
               <p className="border-l-2 border-brass bg-secondary p-5 text-sm text-muted-foreground">
                 Each partner advises only on the law they are qualified to practise. Where a matter needs advice on the law of another country, your partner will refer it to the appropriate lawyer.
               </p>
-            </Reveal>
-            <Reveal delay={120} className="mt-8 flex flex-wrap gap-3">
-              <Button asChild variant="navy" size="lg"><a href={contact.whatsapp}><MessageCircle /> WhatsApp</a></Button>
-              <Button asChild variant="outlineNavy" size="lg"><a href={contact.phoneHref}>{contact.phone}</a></Button>
             </Reveal>
           </div>
           <div className="grid gap-3 self-center">

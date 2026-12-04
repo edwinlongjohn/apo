@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { PageHero } from "@/components/site/PageHero";
+import gavelImg from "@/assets/gavel.jpeg";
 import { Section } from "@/components/site/Section";
 import { Reveal } from "@/components/site/Reveal";
 import { InsightCard } from "@/components/site/Cards";
@@ -21,7 +22,7 @@ export default function InsightsIndex() {
         canonical="https://apo-law.com/insights"
       />
 
-      <PageHero eyebrow="Insights" title="Insights" intro="Short explainers and updates on the law around the world. They are written to inform, not to advise on your own matter." />
+      <PageHero eyebrow="Insights" title="Insights" image={gavelImg} intro="Short explainers and updates on the law around the world. They are written to inform, not to advise on your own matter." />
       <Section>
         <Reveal className="mb-12 flex flex-wrap gap-2">
           {categories.map((c) => (

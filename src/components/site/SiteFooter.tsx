@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { Facebook, Mail, MapPin } from "lucide-react";
 import { contact, legalLinks, nav, offices, FIRM } from "@/data/site";
 import logoWhite from "@/assets/logo.png";
 import { Newsletter } from "./Newsletter";
@@ -16,11 +16,10 @@ export function SiteFooter() {
           </p>
           <div className="mt-6 flex gap-3">
             {[
-              { href: contact.phoneHref, icon: Phone, label: "Call us" },
-              { href: contact.whatsapp, icon: MessageCircle, label: "WhatsApp" },
-              { href: `mailto:${contact.email}`, icon: Mail, label: "Email us" },
-            ].map(({ href, icon: Icon, label }) => (
-              <a key={label} href={href} aria-label={label} className="grid h-10 w-10 place-items-center rounded-full border border-primary-foreground/15 text-primary-foreground/70 transition-all duration-300 hover:-translate-y-1 hover:border-brass hover:bg-brass hover:text-brass-foreground">
+              { href: contact.facebook, icon: Facebook, label: "Facebook", external: true },
+              { href: `mailto:${contact.email}`, icon: Mail, label: "Email us", external: false },
+            ].map(({ href, icon: Icon, label, external }) => (
+              <a key={label} href={href} aria-label={label} {...(external ? { target: "_blank", rel: "noreferrer" } : {})} className="grid h-10 w-10 place-items-center rounded-full border border-primary-foreground/15 text-primary-foreground/70 transition-all duration-300 hover:-translate-y-1 hover:border-brass hover:bg-brass hover:text-brass-foreground">
                 <Icon className="h-4 w-4" />
               </a>
             ))}

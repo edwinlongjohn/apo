@@ -4,6 +4,7 @@ import { ArrowRight, CheckCircle2, ClipboardList, Mail, X } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
 import { PageHero } from "@/components/site/PageHero";
+import lawBackgroundImg from "@/assets/law-background.jpeg";
 import { Reveal } from "@/components/site/Reveal";
 import { AreaTile } from "@/components/site/Cards";
 import { AreaIcon } from "@/components/site/icons";
@@ -56,6 +57,7 @@ export default function Services() {
       <PageHero
         eyebrow="Services"
         title="Services"
+        image={lawBackgroundImg}
         intro="We act in every area of law and for every major sector. Choose your area, or your sector, to see how we can help."
       />
       <section className="py-16 md:py-24">
