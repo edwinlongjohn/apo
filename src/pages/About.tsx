@@ -1,11 +1,12 @@
 import { Link } from "react-router";
-import { ArrowRight, Eye, Gem, HeartHandshake, ShieldCheck, Globe2, Clock3 } from "lucide-react";
+import { ArrowRight, Eye, Gem, HeartHandshake, ShieldCheck, Globe2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PageHero } from "@/components/site/PageHero";
 import { Section, SectionHeading } from "@/components/site/Section";
 import { Reveal } from "@/components/site/Reveal";
 import { CtaStrip } from "@/components/site/CtaStrip";
 import { Seo } from "@/components/site/Seo";
+import { AreaIcon } from "@/components/site/icons";
 import { getPractice, offices, values } from "@/data/site";
 import libraryImg from "@/assets/law-library.jpg";
 
@@ -129,7 +130,9 @@ export default function About() {
           {experience.map((e, i) => (
             <Reveal key={e.text} delay={i * 80}>
               <div className="flex items-start gap-5 border-b border-border py-5">
-                <Clock3 className="mt-1 h-5 w-5 shrink-0 text-brass" strokeWidth={1.4} />
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-brass/40 text-brass">
+                  <AreaIcon slug={e.area} className="h-5 w-5" />
+                </span>
                 <div>
                   <p className="text-xs uppercase tracking-wider text-brass-deep">{getPractice(e.area)?.title}</p>
                   <p className="mt-1 text-primary">{e.text}</p>

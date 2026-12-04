@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { ArrowRight, Briefcase, Globe2, Home, MessageSquareText, Route as RouteIcon, UserCheck } from "lucide-react";
+import { ArrowDown, ArrowRight, Briefcase, Globe2, Home, MessageSquareText, Route as RouteIcon, UserCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Section, SectionHeading } from "@/components/site/Section";
 import { Reveal } from "@/components/site/Reveal";
@@ -54,14 +54,23 @@ export default function Index() {
             </div>
           </div>
         </div>
-        <div className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-3 text-[10px] uppercase tracking-[0.3em] text-primary-foreground/50 md:flex">
+        <button
+          type="button"
+          onClick={() => document.getElementById("who-we-act-for")?.scrollIntoView({ behavior: "smooth", block: "start" })}
+          aria-label="Scroll to the next section"
+          className="group absolute bottom-8 left-1/2 hidden -translate-x-1/2 cursor-pointer flex-col items-center gap-3 text-[10px] uppercase tracking-[0.3em] text-primary-foreground/50 transition-colors hover:text-brass focus-visible:text-brass focus-visible:outline-none md:flex"
+        >
           Scroll
-          <span className="animate-line-grow block h-12 w-px bg-brass" style={{ ["--delay" as string]: "900ms" }} />
-        </div>
+          <span className="animate-rise" style={{ ["--delay" as string]: "900ms" }}>
+            <span className="animate-scroll-cue grid h-11 w-11 place-items-center rounded-full border border-brass/60 text-brass transition-colors duration-300 group-hover:bg-brass group-hover:text-brass-foreground">
+              <ArrowDown className="h-4 w-4" />
+            </span>
+          </span>
+        </button>
       </section>
 
       {/* Who we act for */}
-      <Section>
+      <Section id="who-we-act-for">
         <SectionHeading eyebrow="Who we act for" title="One firm, wherever your matter sits." />
         <div className="grid gap-6 md:grid-cols-3">
           {audiences.map((a, i) => (
